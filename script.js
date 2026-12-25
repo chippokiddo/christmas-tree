@@ -315,7 +315,7 @@ function frame(ms) {
     }
 
     const hues = ['#ffffff', '#ffffff', '#c77dff'],
-        fire = [11.2, 10.2, 9.2]; // heart goes first, "Merry" last
+        fire = [9.2, 10.2, 11.2];
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     for (let i = 0; i < 3; i++) {
