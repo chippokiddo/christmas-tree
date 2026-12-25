@@ -8,8 +8,8 @@ let W, H, cw, ch, cols, rows, S, sky = [],
 
 function size() {
     const d = devicePixelRatio || 1;
-    W = innerWidth;
-    H = innerHeight;
+    W = cv.clientWidth;
+    H = cv.clientHeight;
     cv.width = W * d;
     cv.height = H * d;
     g.setTransform(d, 0, 0, d, 0, 0);
@@ -17,7 +17,7 @@ function size() {
     cw = ch * .6;
     cols = Math.ceil(W / cw);
     rows = Math.ceil(H / ch);
-    S = Math.min(H * .265, W * .55);
+    S = Math.min(H * .265, W * .45);
     constellation();
 }
 
