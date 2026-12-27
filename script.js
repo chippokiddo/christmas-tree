@@ -209,7 +209,7 @@ const night = Array.from({
         x,
         y: band ? .55 - .45 * x + (R() - .5) * (R()) * .3 : R() * .9,
         p: R() * 7,
-        c: !band && i < 14 ? '+' : !band && i < 60 ? '*' : '.',
+        c: !band && i < 14 ? '+' : !band && i < 60 ? '·' : '.',
         a: band ? .15 + R() * .3 : .35 + R() * .55,
         col: ['#ffffff', '#bcd2ff', '#ffe9c4'][(R() * R() * 3) | 0]
     };
@@ -232,8 +232,8 @@ cv.onpointerdown = e => {
 cv.onpointermove = e => {
     if (drag !== null) {
         const dx = (e.clientX - drag) * .01;
-        spin += dx;
-        vel = dx;
+        spin -= dx;
+        vel = -dx;
         drag = e.clientX;
     }
 };
@@ -347,14 +347,19 @@ function frame(ms) {
     for (const s of sky) {
         const a = age - fire[s.li];
         if (a < 0) continue;
+        const f = speed ? Math.max(0, (a - 5) / 2.5) : 0;
+        if (f >= 1) continue;
         const q = Math.min(1, a / 1.3),
             e = 1 - Math.pow(1 - q, 4),
             y = mid[s.li];
         const tw = Math.sin(t * .8 + s.p);
         g.font = `bold ${s.step * (tw > .93 ? 2.6 : 1.7)}px monospace`;
         g.fillStyle = q < .5 ? '#fff' : hues[s.li];
-        g.globalAlpha = .8 + .2 * tw;
-        g.fillText(tw > .93 ? '+' : '*', W / 2 + (s.x - W / 2) * e, y + (s.y - y) * e + Math.sin(q * Math.PI) * 12);
+        const flicker = f > 0 ? .65 + .35 * Math.sin(t * 14 + s.p * 9) : 1;
+        g.globalAlpha = (.8 + .2 * tw) * (1 - f) * flicker;
+        g.fillText(f > .5 ? '.' : tw > .93 ? '+' : '*',
+            W / 2 + (s.x - W / 2) * e * (1 + .08 * f),
+            y + (s.y - y) * e + Math.sin(q * Math.PI) * 12 + f * f * (20 + s.p * 5));
     }
     g.textBaseline = 'top';
     g.globalAlpha = 1;
