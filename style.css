@@ -22,3 +22,15 @@ canvas {
     touch-action: none;
     cursor: grab;
 }
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background-color: #02030c;
+    z-index: 1;
+    pointer-events: none;
+}
