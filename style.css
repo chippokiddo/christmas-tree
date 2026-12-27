@@ -16,7 +16,8 @@ canvas {
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 50% 62%, #1d2f5e55 0%, transparent 45%),
+    background: linear-gradient(transparent 85%, #162147 97%),
+    radial-gradient(circle at 50% 62%, #1d2f5e55 0%, transparent 45%),
     radial-gradient(ellipse 75% 30% at 50% 88%, #5b314588, transparent 70%),
     linear-gradient(#02030c 0 8%, #09122e 55%, #162147 100%);
     touch-action: none;
@@ -30,5 +31,15 @@ canvas {
     right: 0;
     height: 12px;
     background-color: #02030c;
+    z-index: 1;
+}
+
+#toolbar-tint {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background-color: #162147;
     z-index: 1;
 }
