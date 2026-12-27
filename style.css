@@ -18,19 +18,17 @@ canvas {
     height: 100%;
     background: radial-gradient(circle at 50% 62%, #1d2f5e55 0%, transparent 45%),
     radial-gradient(ellipse 75% 30% at 50% 88%, #5b314588, transparent 70%),
-    linear-gradient(#02030c 0%, #09122e 55%, #162147 100%);
+    linear-gradient(#02030c 0 8%, #09122e 55%, #162147 100%);
     touch-action: none;
     cursor: grab;
 }
 
-body::before {
-    content: "";
+#statusbar-tint {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    height: 6px;
+    height: 12px;
     background-color: #02030c;
     z-index: 1;
-    pointer-events: none;
 }
